@@ -14,7 +14,11 @@ int main(void)
 
 	while (1)
 	{
-		printf("$ ");
+		if (isatty(STDIN_FILENO))
+		{
+			printf("$ ");
+			fflush(stdout);
+		}
 		n = getline(&line, &len, stdin);
 		if (n == -1)
 			break;
