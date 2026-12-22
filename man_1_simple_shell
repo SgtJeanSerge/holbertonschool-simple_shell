@@ -1,0 +1,60 @@
+.TH HSH 1 "December 2026" "1.0" "Simple Shell manual"
+.SH NAME
+hsh \- simple UNIX command line interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+is a simple command line interpreter that reads commands from the standard
+input and executes them.
+.PP
+For each command,
+.B hsh
+creates a child process, runs the program with
+.BR execve (2)
+and waits for it to terminate before reading the next command.
+.SS Interactive mode
+When the standard input is a terminal,
+.B hsh
+displays the prompt
+.B ($)
+and waits for the user to type a command. The shell exits when the user
+types
+.B Ctrl+D
+(end-of-file).
+.SS Non-interactive mode
+When the standard input is not a terminal (a pipe or a file),
+.B hsh
+reads and executes each line without displaying a prompt, then exits.
+.SH EXAMPLES
+.TP
+Interactive mode:
+.nf
+$ ./hsh
+($) /bin/ls
+hsh main.c shell.c
+($)
+.fi
+.TP
+Non-interactive mode:
+.nf
+$ echo "/bin/ls" | ./hsh
+hsh main.c shell.c
+.fi
+.SH DIAGNOSTICS
+When a command cannot be found, an error message is printed on the standard
+error, in the same format as
+.BR sh (1),
+using the name of the program:
+.PP
+.nf
+$ echo "qwerty" | ./hsh
+\&./hsh: 1: qwerty: not found
+.fi
+.SH SEE ALSO
+.BR sh (1),
+.BR execve (2),
+.BR fork (2),
+.BR wait (2)
+.SH AUTHOR
+Anthony Darreux

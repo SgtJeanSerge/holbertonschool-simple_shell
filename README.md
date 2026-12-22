@@ -1,0 +1,72 @@
+# Simple Shell
+
+A simple UNIX command line interpreter written in C, as part of the
+Holberton School curriculum. `hsh` reads commands from the standard input,
+runs them in a child process and waits for them to finish, like `/bin/sh`.
+
+> Work in progress: this README is updated as features are added.
+
+## Features
+
+- Interactive mode: displays a prompt `($) ` and waits for a command
+- Non-interactive mode: reads commands from a pipe or a file
+- Runs commands given by their full path (`/bin/ls`)
+- Error messages in the same format as `sh`, using the program name (`argv[0]`)
+- Handles end-of-file (`Ctrl+D`)
+
+## Requirements
+
+- Ubuntu 20.04 LTS
+- gcc with the options `-Wall -Werror -Wextra -pedantic -std=gnu89`
+- Code written in the Betty style
+
+## Compilation
+
+```bash
+gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c -o hsh
+```
+
+## Usage
+
+### Interactive mode
+
+```
+$ ./hsh
+($) /bin/ls
+hsh main.c shell.c
+($) exit
+$
+```
+
+### Non-interactive mode
+
+```
+$ echo "/bin/ls" | ./hsh
+hsh main.c shell.c test_ls_2
+$ cat test_ls_2
+/bin/ls
+/bin/ls
+$ cat test_ls_2 | ./hsh
+hsh main.c shell.c test_ls_2
+hsh main.c shell.c test_ls_2
+```
+
+### Errors
+
+When a command cannot be found, `hsh` prints an error on the standard error,
+with its own name, the line number and the command:
+
+```
+$ echo "qwerty" | ./hsh
+./hsh: 1: qwerty: not found
+```
+
+## Manual
+
+```bash
+man ./man_1_simple_shell
+```
+
+## Author
+
+See the [AUTHORS](AUTHORS) file.
