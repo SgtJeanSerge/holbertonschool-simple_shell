@@ -14,7 +14,7 @@ int new_process(char **word)
 	child = fork();
 	if (child == 0)
 	{
-		execve(word[0], word, NULL);
+		execve(word[0], word, environ);
 		perror("Error");
 		exit(1);
 	}
