@@ -11,6 +11,6 @@
 extern char **environ;
 
 char **str_to_array(char *line);
-int new_process(char **word);
+int new_process(char **word, char *av, int count);
 
 #endif
