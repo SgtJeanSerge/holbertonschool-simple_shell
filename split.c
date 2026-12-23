@@ -16,7 +16,7 @@ char **str_to_array(char *line)
 		return (NULL);
 	while (line[i] != '\0')
 	{
-		if (line[i] == ' ')
+		if (line[i] == ' ' || line[i] == '\t')
 			count++;
 		i++;
 	}
@@ -24,11 +24,11 @@ char **str_to_array(char *line)
 	word = malloc(sizeof(char *) * (count + 1));
 	if (!word)
 		return (NULL);
-	word[i] = strtok(line, " \n");
+	word[i] = strtok(line, " \n\t");
 	while (word[i] != NULL)
 	{
 		i++;
-		word[i] = strtok(NULL, " \n");
+		word[i] = strtok(NULL, " \n\t");
 	}
 	return (word);
 }
