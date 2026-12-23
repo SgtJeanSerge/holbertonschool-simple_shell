@@ -17,11 +17,14 @@ and waits for it to terminate before reading the next command.
 When the standard input is a terminal,
 .B hsh
 displays the prompt
-.B ($)
+.B $
 and waits for the user to type a command. The shell exits when the user
 types
 .B Ctrl+D
 (end-of-file).
+.PP
+A command is the full path of a program, optionally followed by arguments
+separated by spaces or tabs. Empty lines are ignored.
 .SS Non-interactive mode
 When the standard input is not a terminal (a pipe or a file),
 .B hsh
@@ -31,9 +34,9 @@ reads and executes each line without displaying a prompt, then exits.
 Interactive mode:
 .nf
 $ ./hsh
-($) /bin/ls
+$ /bin/ls
 hsh main.c shell.c
-($)
+$
 .fi
 .TP
 Non-interactive mode:
@@ -51,6 +54,9 @@ using the name of the program:
 $ echo "qwerty" | ./hsh
 \&./hsh: 1: qwerty: not found
 .fi
+.SH EXIT STATUS
+When a command cannot be found, the child process exits with status
+.BR 127 .
 .SH SEE ALSO
 .BR sh (1),
 .BR execve (2),

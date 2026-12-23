@@ -1,0 +1,32 @@
+# Executables
+hsh
+shell
+a.out
+*.out
+*.exe
+
+# Object files and libraries
+*.o
+*.a
+*.so
+
+# Test files (mains and scripts used for local testing)
+test*
+*_test.c
+*-main.c
+main_*.c
+tests/
+
+# Debug and memory checking
+core
+core.*
+vgcore.*
+*.dSYM/
+
+# Editors and system files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.DS_Store
