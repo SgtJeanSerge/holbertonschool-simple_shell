@@ -8,11 +8,13 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 
 ## Features
 
-- Interactive mode: displays a prompt `($) ` and waits for a command
+- Interactive mode: displays a prompt `$ ` and waits for a command
 - Non-interactive mode: reads commands from a pipe or a file
-- Runs commands given by their full path (`/bin/ls`)
+- Runs commands given by their full path, with or without arguments (`/bin/ls -l /tmp`)
+- Ignores empty lines and lines made only of spaces or tabs
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
+- Exit status 127 when a command cannot be found, like `sh`
 
 ## Requirements
 
@@ -32,10 +34,9 @@ gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c -o hsh
 
 ```
 $ ./hsh
-($) /bin/ls
+$ /bin/ls
 hsh main.c shell.c
-($) exit
-$
+$ ^D
 ```
 
 ### Non-interactive mode
