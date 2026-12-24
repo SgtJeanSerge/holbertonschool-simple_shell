@@ -10,11 +10,13 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 
 - Interactive mode: displays a prompt `$ ` and waits for a command
 - Non-interactive mode: reads commands from a pipe or a file
-- Runs commands given by their full path, with or without arguments (`/bin/ls -l /tmp`)
+- Runs commands with or without arguments (`ls -l /tmp`)
+- Looks for commands in the directories of the `PATH` environment variable
+- Runs commands given by a path (`/bin/ls`, `./hsh`) without searching the `PATH`
+- Does not create a child process when a command cannot be found
 - Ignores empty lines and lines made only of spaces or tabs
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
-- Exit status 127 when a command cannot be found, like `sh`
 
 ## Requirements
 
@@ -34,8 +36,10 @@ gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c -o hsh
 
 ```
 $ ./hsh
-$ /bin/ls
+$ ls
 hsh main.c shell.c
+$ /bin/ls -l shell.c
+-rw-r--r-- 1 user user 1024 Dec 24 10:00 shell.c
 $ ^D
 ```
 
@@ -50,6 +54,21 @@ $ cat test_ls_2
 $ cat test_ls_2 | ./hsh
 hsh main.c shell.c test_ls_2
 hsh main.c shell.c test_ls_2
+```
+
+### Commands and the PATH
+
+A command that contains a `/` is used as a path, relative or absolute, and
+runs only if that file exists. Any other command is looked for in each
+directory of the `PATH`, in order:
+
+```
+$ echo "ls" | ./hsh
+hsh main.c shell.c
+$ echo "/bin/ls" | env -i ./hsh
+hsh main.c shell.c
+$ echo "ls" | env -i ./hsh
+./hsh: 1: ls: not found
 ```
 
 ### Errors
