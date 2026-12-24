@@ -9,35 +9,18 @@
  */
 int main(int ac __attribute__((unused)), char *av[])
 {
-	char *line = NULL;
-	size_t len = 0;
-	ssize_t n = 0;
-	char **word = NULL;
 	int count = 0;
+	size_t len = 0;
+	char *line = NULL;
+	char **word = NULL;
 
 	while (1)
 	{
-		if (isatty(STDIN_FILENO))
-		{
-			printf("$ ");
-			fflush(stdout);
-		}
-		n = getline(&line, &len, stdin);
-		if (n == -1)
-		{
-			if (isatty(STDIN_FILENO))
-				putchar('\n');
+		if (read_line(&line, &len, &count) == -1)
 			break;
-		}
-		count++;
 		word = str_to_array(line);
-		if (!word)
+		if (!word) /* malloc failed: stop the shell */
 			break;
-		if (!word[0])
-		{
-			free(word);
-			continue;
-		}
 		new_process(word, av[0], count);
 		free(word);
 	}
