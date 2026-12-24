@@ -23,8 +23,18 @@ types
 .B Ctrl+D
 (end-of-file).
 .PP
-A command is the full path of a program, optionally followed by arguments
-separated by spaces or tabs. Empty lines are ignored.
+A command is the name or the path of a program, optionally followed by
+arguments separated by spaces or tabs. Empty lines are ignored.
+.SS Command search
+If the command contains a slash
+.RB ( / ),
+it is used as a path, absolute or relative, and is executed only if that
+file exists. Otherwise,
+.B hsh
+looks for it in each directory listed in the
+.B PATH
+environment variable, in order, and executes the first match. If the command
+cannot be found, no child process is created.
 .SS Non-interactive mode
 When the standard input is not a terminal (a pipe or a file),
 .B hsh
@@ -34,6 +44,8 @@ reads and executes each line without displaying a prompt, then exits.
 Interactive mode:
 .nf
 $ ./hsh
+$ ls
+hsh main.c shell.c
 $ /bin/ls
 hsh main.c shell.c
 $
@@ -41,7 +53,7 @@ $
 .TP
 Non-interactive mode:
 .nf
-$ echo "/bin/ls" | ./hsh
+$ echo "ls" | ./hsh
 hsh main.c shell.c
 .fi
 .SH DIAGNOSTICS
@@ -55,8 +67,15 @@ $ echo "qwerty" | ./hsh
 \&./hsh: 1: qwerty: not found
 .fi
 .SH EXIT STATUS
-When a command cannot be found, the child process exits with status
+If a program found by
+.B hsh
+cannot be executed, the child process exits with status
 .BR 127 .
+.SH ENVIRONMENT
+.TP
+.B PATH
+Colon-separated list of directories searched for commands that do not
+contain a slash. If it is not set, only commands given by a path can be run.
 .SH SEE ALSO
 .BR sh (1),
 .BR execve (2),
