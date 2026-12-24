@@ -10,7 +10,7 @@ char **str_to_array(char *line)
 {
 	char **word;
 	int i = 0;
-	int count = 1;
+	int count = 1; /* at least one word, plus one per separator */
 
 	if (!line)
 		return (NULL);
@@ -21,9 +21,10 @@ char **str_to_array(char *line)
 		i++;
 	}
 	i = 0;
-	word = malloc(sizeof(char *) * (count + 1));
+	word = malloc(sizeof(char *) * (count + 1)); /* +1 for the NULL */
 	if (!word)
 		return (NULL);
+	/* strtok cuts line in place: the words point inside line */
 	word[i] = strtok(line, " \n\t");
 	while (word[i] != NULL)
 	{
