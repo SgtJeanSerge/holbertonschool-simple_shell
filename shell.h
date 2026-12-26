@@ -11,11 +11,40 @@
 
 extern char **environ;
 
+/**
+ * struct context_s - state of the shell, shared with the built-ins
+ * @word: NULL-terminated array of the words of the current line
+ * @status: exit status of the last command run
+ * @name: name of the shell (argv[0]), used in error messages
+ * @count: number of the current line, used in error messages
+ */
+typedef struct context_s
+{
+	char **word;
+	int status;
+	char *name;
+	int count;
+} context_t;
+
+/**
+ * struct builtin_s - a built-in command and the function that runs it
+ * @command: name of the built-in, as typed by the user
+ * @func: function that runs the built-in; it receives the state of the shell
+ * and returns whether the shell must stop or continue
+ */
+typedef struct builtin_s
+{
+	char *command;
+	int (*func)(context_t *ctx);
+} builtin_t;
+
 char **str_to_array(char *line);
 char *_getenv(const char *name);
 char *find_path(char *name);
 char *check_path(char *word);
-int new_process(char **word, char *av, int count);
+int new_process(char **word, char *name, int count);
 ssize_t read_line(char **line, size_t *len, int *count);
+int (*find_builtin(char *word))(context_t *ctx);
+int exit_call(context_t *ctx);
 
 #endif
