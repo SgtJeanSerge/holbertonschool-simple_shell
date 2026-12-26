@@ -67,9 +67,14 @@ $ echo "qwerty" | ./hsh
 \&./hsh: 1: qwerty: not found
 .fi
 .SH EXIT STATUS
-If a program found by
 .B hsh
-cannot be executed, the child process exits with status
+exits with the exit status of the last command it ran, or
+.B 0
+if no command was run. Empty lines do not change it.
+.PP
+If a command cannot be found, or if a program found by
+.B hsh
+cannot be executed, the status is
 .BR 127 .
 .SH ENVIRONMENT
 .TP
