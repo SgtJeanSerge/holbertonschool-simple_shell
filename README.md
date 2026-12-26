@@ -17,6 +17,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Ignores empty lines and lines made only of spaces or tabs
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
+- Exits with the status of the last command run, like `sh`
 
 ## Requirements
 
@@ -79,6 +80,21 @@ with its own name, the line number and the command:
 ```
 $ echo "qwerty" | ./hsh
 ./hsh: 1: qwerty: not found
+```
+
+### Exit status
+
+`hsh` exits with the status of the last command it ran. Empty lines do not
+change it, and it is `0` if no command was run. A command that cannot be
+found gives the status `127`:
+
+```
+$ echo "qwerty" | ./hsh; echo $?
+./hsh: 1: qwerty: not found
+127
+$ echo "ls /nonexistent" | ./hsh; echo $?
+ls: cannot access '/nonexistent': No such file or directory
+2
 ```
 
 ## Manual

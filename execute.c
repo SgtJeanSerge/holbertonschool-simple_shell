@@ -11,22 +11,21 @@
  * Description: the full path of the command is found with check_path.
  * If the command cannot be found, an error is printed and no child
  * is created.
- * Return: 0 on success, -1 if the line is empty, if the command
- * was not found or if fork fails
+ * Return: the exit status of the command, 127 if the command was not
+ * found, 128 if fork fails, 129 if the child was killed by a signal,
+ * or -1 if the line is empty (nothing was run)
  */
 int new_process(char **word, char *av, int count)
 {
 	pid_t child;
-	int Status;
+	int status;
 	char *path;
 
-	if (!word[0]) /* empty line: nothing to run */
-		return (-1);
 	path = check_path(word[0]);
 	if (!path)
 	{
 		fprintf(stderr, "%s: %d: %s: not found\n", av, count, word[0]);
-		return (-1);
+		return (127);
 	}
 	child = fork();
 	if (child == 0)
@@ -41,10 +40,19 @@ int new_process(char **word, char *av, int count)
 	{
 		perror("Error");
 		free(path);
-		return (-1);
+		return (128);
 	}
 	else
-		wait(&Status); /* parent: wait for the child to finish */
+	{
+		wait(&status); /* parent: wait for the child to finish */
+		if (WIFEXITED(status))
+			status = WEXITSTATUS(status);
+		else
+		{
+			free(path);
+			return (129);
+		}
+	}
 	free(path);
-	return (0);
+	return (status);
 }
