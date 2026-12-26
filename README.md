@@ -18,6 +18,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
 - Exits with the status of the last command run, like `sh`
+- Built-in command `exit`
 
 ## Requirements
 
@@ -71,6 +72,25 @@ hsh main.c shell.c
 $ echo "ls" | env -i ./hsh
 ./hsh: 1: ls: not found
 ```
+
+### Built-in commands
+
+A built-in is a command run by the shell itself, without creating a child
+process and without searching the `PATH`.
+
+| Built-in | Description |
+| --- | --- |
+| `exit` | Exits the shell with the status of the last command run (arguments are not handled) |
+
+```
+$ echo "exit" | ./hsh; echo $?
+0
+$ printf "qwerty\nexit\nls\n" | ./hsh; echo $?
+./hsh: 1: qwerty: not found
+127
+```
+
+The commands after `exit` are not run.
 
 ### Errors
 
