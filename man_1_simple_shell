@@ -47,6 +47,12 @@ Exits the shell with the exit status of the last command run. Arguments
 are not handled. The lines after
 .B exit
 are not read.
+.TP
+.B env
+Prints the current environment, one
+.I NAME=value
+variable per line. Its exit status is
+.BR 0 .
 .SS Non-interactive mode
 When the standard input is not a terminal (a pipe or a file),
 .B hsh
