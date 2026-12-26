@@ -18,7 +18,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
 - Exits with the status of the last command run, like `sh`
-- Built-in command `exit`
+- Built-in commands `exit` and `env`
 
 ## Requirements
 
@@ -81,6 +81,7 @@ process and without searching the `PATH`.
 | Built-in | Description |
 | --- | --- |
 | `exit` | Exits the shell with the status of the last command run (arguments are not handled) |
+| `env` | Prints the current environment, one `NAME=value` variable per line |
 
 ```
 $ echo "exit" | ./hsh; echo $?
@@ -91,6 +92,12 @@ $ printf "qwerty\nexit\nls\n" | ./hsh; echo $?
 ```
 
 The commands after `exit` are not run.
+
+```
+$ echo "env" | env -i USER=julien PATH=/bin ./hsh
+USER=julien
+PATH=/bin
+```
 
 ### Errors
 

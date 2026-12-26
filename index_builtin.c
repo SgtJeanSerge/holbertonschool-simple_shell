@@ -11,15 +11,15 @@ int (*find_builtin(char *word))(context_t *ctx)
 {
 	builtin_t builtins[] = {
 		{"exit", exit_call},
-		{NULL, NULL} /* end of the table: stops the loop */
+		{"env", env_call},
+		{NULL, NULL}
 	};
 	int i;
 
 	for (i = 0; builtins[i].command; i++)
 	{
-		/* strcmp returns 0 when the two strings are the same */
 		if (strcmp(builtins[i].command, word) == 0)
 			return (builtins[i].func);
 	}
-	return (NULL); /* not a built-in */
+	return (NULL);
 }
