@@ -46,5 +46,6 @@ int new_process(char **word, char *name, int count);
 ssize_t read_line(char **line, size_t *len, int *count);
 int (*find_builtin(char *word))(context_t *ctx);
 int exit_call(context_t *ctx);
+int env_call(context_t *ctx);
 
 #endif
