@@ -35,6 +35,18 @@ looks for it in each directory listed in the
 .B PATH
 environment variable, in order, and executes the first match. If the command
 cannot be found, no child process is created.
+.SS Built-in commands
+Before searching the
+.BR PATH ,
+.B hsh
+checks whether the command is a built-in. A built-in is run by the shell
+itself, without creating a child process.
+.TP
+.B exit
+Exits the shell with the exit status of the last command run. Arguments
+are not handled. The lines after
+.B exit
+are not read.
 .SS Non-interactive mode
 When the standard input is not a terminal (a pipe or a file),
 .B hsh
