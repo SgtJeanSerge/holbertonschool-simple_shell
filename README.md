@@ -18,7 +18,8 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Ignores empty lines and lines made only of spaces or tabs
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
-- Exits with the status of the last command run, like `sh`
+- Exits with the status of the last command run, like `sh`, or with the one
+  given to `exit`
 - Built-in commands `exit` and `env`
 
 ## Requirements
@@ -95,7 +96,7 @@ process and without searching the `PATH`.
 
 | Built-in | Description |
 | --- | --- |
-| `exit` | Exits the shell with the status of the last command run (arguments are not handled) |
+| `exit [status]` | Exits the shell with `status`, or with the status of the last command run if it is not given |
 | `env` | Prints the current environment, one `NAME=value` variable per line |
 
 ```
@@ -104,6 +105,18 @@ $ echo "exit" | ./hsh; echo $?
 $ printf "qwerty\nexit\nls\n" | ./hsh; echo $?
 ./hsh: 1: qwerty: not found
 127
+```
+
+`status` must be a positive integer or `0`. The system keeps only its last 8
+bits, so `exit 300` gives `44`. If it is not a valid number, `hsh` prints an
+error and exits with the status `2`. Any other argument is ignored.
+
+```
+$ echo "exit 98" | ./hsh; echo $?
+98
+$ echo "exit abc" | ./hsh; echo $?
+./hsh: 1: exit: Illegal number: abc
+2
 ```
 
 The commands after `exit` are not run.
@@ -126,7 +139,8 @@ $ echo "qwerty" | ./hsh
 
 ### Exit status
 
-`hsh` exits with the status of the last command it ran. Empty lines do not
+`hsh` exits with the status given to `exit`, or else with the status of the
+last command it ran. Empty lines do not
 change it, and it is `0` if no command was run. A command that cannot be
 found gives the status `127`:
 

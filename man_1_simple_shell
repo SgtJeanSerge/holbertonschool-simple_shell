@@ -42,9 +42,16 @@ Before searching the
 checks whether the command is a built-in. A built-in is run by the shell
 itself, without creating a child process.
 .TP
-.B exit
-Exits the shell with the exit status of the last command run. Arguments
-are not handled. The lines after
+.BR exit " [\fIstatus\fR]"
+Exits the shell with
+.IR status ,
+or with the exit status of the last command run if it is not given.
+.I status
+must be a positive integer or 0, of which the system keeps only the last 8
+bits. If it is not a valid number, an error message is printed and the exit
+status is
+.BR 2 .
+The lines after
 .B exit
 are not run.
 .TP
@@ -92,7 +99,9 @@ $ echo "qwerty" | ./hsh
 .fi
 .SH EXIT STATUS
 .B hsh
-exits with the exit status of the last command it ran, or
+exits with the status given to the
+.B exit
+built-in, or else with the exit status of the last command it ran, or
 .B 0
 if no command was run. Empty lines do not change it.
 .PP
