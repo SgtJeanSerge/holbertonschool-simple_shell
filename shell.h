@@ -53,5 +53,12 @@ int read_char(int fd);
 int (*find_builtin(char *word))(context_t *ctx);
 int exit_call(context_t *ctx);
 int env_call(context_t *ctx);
+size_t _strlen(const char *s);
+int _strcmp(const char *s1, const char *s2);
+char *_strcpy(char *dest, const char *src);
+char *_strcat(char *dest, const char *src);
+char *_strdup(const char *s);
+int _strncmp(const char *s1, const char *s2, size_t n);
+void *_memcpy(void *dest, const void *src, size_t n);
 
 #endif

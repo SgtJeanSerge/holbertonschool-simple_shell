@@ -18,7 +18,7 @@ int (*find_builtin(char *word))(context_t *ctx)
 
 	for (i = 0; builtins[i].command; i++)
 	{
-		if (strcmp(builtins[i].command, word) == 0)
+		if (_strcmp(builtins[i].command, word) == 0)
 			return (builtins[i].func);
 	}
 	return (NULL);
