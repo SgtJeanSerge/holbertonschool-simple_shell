@@ -60,5 +60,7 @@ char *_strcat(char *dest, const char *src);
 char *_strdup(const char *s);
 int _strncmp(const char *s1, const char *s2, size_t n);
 void *_memcpy(void *dest, const void *src, size_t n);
+char *_strtok(char *str, const char *delim);
+int is_delim(char c, const char *delim);
 
 #endif

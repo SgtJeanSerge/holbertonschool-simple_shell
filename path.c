@@ -18,10 +18,10 @@ char *find_path(char *name)
 	path = _getenv("PATH");
 	if (path == NULL)
 		return (NULL);
-	copie = _strdup(path); /* strtok cuts it: never cut PATH itself */
+	copie = _strdup(path); /* _strtok cuts it: never cut PATH itself */
 	if (copie == NULL)
 		return (NULL);
-	dossier = strtok(copie, ":");
+	dossier = _strtok(copie, ":");
 
 	while (dossier)
 	{
@@ -42,7 +42,7 @@ char *find_path(char *name)
 			return (concat);
 		}
 		free(concat);
-		dossier = strtok(NULL, ":");
+		dossier = _strtok(NULL, ":");
 	}
 	free(copie);
 	return (NULL);
