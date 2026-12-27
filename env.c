@@ -16,11 +16,11 @@ char *_getenv(const char *name)
 
 	if (!name)
 		return (NULL);
-	len = strlen(name);
+	len = _strlen(name);
 	j = 0;
 	while (environ[j])
 	{
-		n = strncmp(name, environ[j], len);
+		n = _strncmp(name, environ[j], len);
 		/* check the '=' so that "PATH" does not match "PATHX=..." */
 		if (n == 0 && environ[j][len] == '=')
 		{
