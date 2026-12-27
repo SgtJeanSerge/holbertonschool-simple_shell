@@ -14,6 +14,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Looks for commands in the directories of the `PATH` environment variable
 - Runs commands given by a path (`/bin/ls`, `./hsh`) without searching the `PATH`
 - Does not create a child process when a command cannot be found
+- Reads its input by blocks with its own `_getline`, for lines of any length
 - Ignores empty lines and lines made only of spaces or tabs
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
@@ -56,6 +57,20 @@ $ cat test_ls_2
 $ cat test_ls_2 | ./hsh
 hsh main.c shell.c test_ls_2
 hsh main.c shell.c test_ls_2
+```
+
+### Reading the input
+
+`hsh` does not use `getline`. Its own version, `_getline`, asks `read` for up
+to 1024 bytes at once (`READ_BUF_SIZE` in `shell.h`) and keeps them in a static
+buffer, then gives the lines one by one. `read` is called again only when the
+buffer is used up. A line longer than its allocated memory makes that memory
+double, and a last line without a newline is run like the others:
+
+```
+$ printf "echo one\necho two" | ./hsh
+one
+two
 ```
 
 ### Commands and the PATH
