@@ -9,6 +9,9 @@
 #include <string.h>
 #include <sys/stat.h>
 
+/* number of bytes asked to read at once by the line reader */
+#define READ_BUF_SIZE 1024
+
 extern char **environ;
 
 /**
@@ -44,6 +47,9 @@ char *find_path(char *name);
 char *check_path(char *word);
 int new_process(char **word, char *name, int count);
 ssize_t read_line(char **line, size_t *len, int *count);
+ssize_t _getline(char **line, size_t *len, int fd);
+int grow_line(char **line, size_t *len);
+int read_char(int fd);
 int (*find_builtin(char *word))(context_t *ctx);
 int exit_call(context_t *ctx);
 int env_call(context_t *ctx);
