@@ -87,7 +87,7 @@ int grow_line(char **line, size_t *len)
 	tmp = malloc(*len * 2);
 	if (!tmp)
 		return (-1);
-	memcpy(tmp, *line, *len);
+	_memcpy(tmp, *line, *len);
 	free(*line);
 	*line = tmp;
 	*len = *len * 2;

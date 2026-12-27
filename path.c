@@ -18,7 +18,7 @@ char *find_path(char *name)
 	path = _getenv("PATH");
 	if (path == NULL)
 		return (NULL);
-	copie = strdup(path); /* strtok cuts it: never cut PATH itself */
+	copie = _strdup(path); /* strtok cuts it: never cut PATH itself */
 	if (copie == NULL)
 		return (NULL);
 	dossier = strtok(copie, ":");
@@ -26,15 +26,15 @@ char *find_path(char *name)
 	while (dossier)
 	{
 		/* +2 for the '/' and the '\0' */
-		concat = malloc(sizeof(char) * (strlen(dossier) + strlen(name) + 2));
+		concat = malloc(sizeof(char) * (_strlen(dossier) + _strlen(name) + 2));
 		if (!concat)
 		{
 			free(copie);
 			return (NULL);
 		}
-		strcpy(concat, dossier);
-		strcat(concat, "/");
-		strcat(concat, name);
+		_strcpy(concat, dossier);
+		_strcat(concat, "/");
+		_strcat(concat, name);
 
 		if (stat(concat, &st) == 0) /* the file exists */
 		{
@@ -69,7 +69,7 @@ char *check_path(char *word)
 		if (word[i] == '/') /* a path: do not search the PATH */
 		{
 			if (stat(word, &st) == 0)
-				return (strdup(word));
+				return (_strdup(word));
 			return (NULL);
 		}
 	}
