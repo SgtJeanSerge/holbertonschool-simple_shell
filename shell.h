@@ -8,6 +8,7 @@
 #include <sys/wait.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <limits.h>
 
 /* number of bytes asked to read at once by the line reader */
 #define READ_BUF_SIZE 1024
@@ -62,5 +63,6 @@ int _strncmp(const char *s1, const char *s2, size_t n);
 void *_memcpy(void *dest, const void *src, size_t n);
 char *_strtok(char *str, const char *delim);
 int is_delim(char c, const char *delim);
+int _atoi(const char *s);
 
 #endif
