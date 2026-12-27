@@ -2,7 +2,7 @@
 
 /**
  * str_to_array - splits a line into an array of words
- * @line: the line to split (modified by strtok)
+ * @line: the line to split (modified by _strtok)
  *
  * Return: a NULL-terminated array of words, or NULL on failure
  */
@@ -24,12 +24,12 @@ char **str_to_array(char *line)
 	word = malloc(sizeof(char *) * (count + 1)); /* +1 for the NULL */
 	if (!word)
 		return (NULL);
-	/* strtok cuts line in place: the words point inside line */
-	word[i] = strtok(line, " \n\t");
+	/* _strtok cuts line in place: the words point inside line */
+	word[i] = _strtok(line, " \n\t");
 	while (word[i] != NULL)
 	{
 		i++;
-		word[i] = strtok(NULL, " \n\t");
+		word[i] = _strtok(NULL, " \n\t");
 	}
 	return (word);
 }
