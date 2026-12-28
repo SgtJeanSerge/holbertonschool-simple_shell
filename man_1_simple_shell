@@ -23,6 +23,13 @@ types
 .B Ctrl+D
 (end-of-file).
 .PP
+.B Ctrl+C
+(signal
+.BR SIGINT )
+does not quit the shell: the line being typed is dropped and a new prompt is
+displayed. A command run by the shell is still stopped by
+.BR Ctrl+C .
+.PP
 A command is the name or the path of a program, optionally followed by
 arguments separated by spaces or tabs. Empty lines are ignored.
 .SS Command search
@@ -119,6 +126,7 @@ contain a slash. If it is not set, only commands given by a path can be run.
 .BR execve (2),
 .BR fork (2),
 .BR read (2),
+.BR signal (2),
 .BR wait (2)
 .SH AUTHOR
 Anthony Darreux

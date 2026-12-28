@@ -18,6 +18,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Ignores empty lines and lines made only of spaces or tabs
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
+- Does not quit on `Ctrl+C`: displays a new prompt instead
 - Exits with the status of the last command run, like `sh`, or with the one
   given to `exit`
 - Built-in commands `exit` and `env`
@@ -45,6 +46,24 @@ hsh main.c shell.c
 $ /bin/ls -l shell.c
 -rw-r--r-- 1 user user 1024 Dec 24 10:00 shell.c
 $ ^D
+```
+
+### Ctrl+C
+
+`Ctrl+C` makes the terminal send the signal `SIGINT`, which kills a program by
+default. In interactive mode, `hsh` uses `signal` to call its own function
+instead: the line being typed is dropped and a new prompt is displayed. A
+command run by `hsh` still stops on `Ctrl+C`, because `execve` gives it back
+the default action.
+
+```
+$ ./hsh
+$ ^C
+$ ^C
+$ ls /var
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+$ ^C
+$ exit
 ```
 
 ### Non-interactive mode

@@ -6,7 +6,8 @@
  * @len: address of the size of the buffer (updated by _getline)
  * @count: address of the line counter, incremented when a line is read
  *
- * Description: the prompt is displayed only in interactive mode.
+ * Description: in interactive mode only, Ctrl+C is set to call
+ * handle_sigint instead of killing the shell, and the prompt is displayed.
  * On end-of-file in interactive mode, a new line is printed.
  * Return: the number of characters read, or -1 on end-of-file or failure
  */
@@ -16,6 +17,7 @@ ssize_t read_line(char **line, size_t *len, int *count)
 
 	if (isatty(STDIN_FILENO))
 	{
+		signal(SIGINT, handle_sigint);
 		printf("$ ");
 		fflush(stdout); /* no '\n' in the prompt: force display */
 	}

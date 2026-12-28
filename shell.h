@@ -9,6 +9,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <limits.h>
+#include <signal.h>
 
 /* number of bytes asked to read at once by the line reader */
 #define READ_BUF_SIZE 1024
@@ -64,5 +65,6 @@ void *_memcpy(void *dest, const void *src, size_t n);
 char *_strtok(char *str, const char *delim);
 int is_delim(char c, const char *delim);
 int _atoi(const char *s);
+void handle_sigint(int sig);
 
 #endif
