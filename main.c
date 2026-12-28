@@ -5,7 +5,9 @@
  * @ac: number of arguments (unused)
  * @av: arguments array, av[0] is the name of the shell
  *
- * Description: the state of the shell is kept in a context_t, whose
+ * Description: environ is first replaced by a copy made with malloc, so
+ * that setenv and unsetenv can change it; the copy is freed at the end.
+ * The state of the shell is kept in a context_t, whose
  * address is passed to the built-ins. Each line is first looked up
  * among the built-ins: a built-in is run by the shell itself, and
  * stops the shell if it returns 1; any other command is run by
@@ -23,6 +25,9 @@ int main(int ac __attribute__((unused)), char *av[])
 
 	ctx.name = av[0]; /* C89 refuses av[0] in the braces: not a constant */
 
+	environ = copy_env();
+	if (!environ)
+		return (1);
 	while (1)
 	{
 		if (read_line(&line, &len, &ctx.count) == -1)
@@ -51,5 +56,6 @@ int main(int ac __attribute__((unused)), char *av[])
 		free(ctx.word);
 	}
 	free(line);
+	free_env(environ);
 	return (ctx.status);
 }

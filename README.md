@@ -21,7 +21,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Does not quit on `Ctrl+C`: displays a new prompt instead
 - Exits with the status of the last command run, like `sh`, or with the one
   given to `exit`
-- Built-in commands `exit` and `env`
+- Built-in commands `exit`, `env`, `setenv` and `unsetenv`
 
 ## Requirements
 
@@ -117,6 +117,8 @@ process and without searching the `PATH`.
 | --- | --- |
 | `exit [status]` | Exits the shell with `status`, or with the status of the last command run if it is not given |
 | `env` | Prints the current environment, one `NAME=value` variable per line |
+| `setenv VARIABLE VALUE` | Creates the variable `VARIABLE` with the value `VALUE`, or changes its value if it exists |
+| `unsetenv VARIABLE` | Removes the variable `VARIABLE` (nothing happens if it does not exist) |
 
 ```
 $ echo "exit" | ./hsh; echo $?
@@ -144,6 +146,30 @@ The commands after `exit` are not run.
 $ echo "env" | env -i USER=julien PATH=/bin ./hsh
 USER=julien
 PATH=/bin
+```
+
+At start-up, `hsh` makes its own copy of the environment, allocated with
+`malloc`, so that `setenv` and `unsetenv` can change it. The changes are
+seen by the next built-ins and passed to the commands run by `hsh`:
+
+```
+$ printf "setenv GREETING hello
+unsetenv USER
+env
+" | env -i USER=julien PATH=/bin ./hsh
+PATH=/bin
+GREETING=hello
+```
+
+On failure, `setenv` and `unsetenv` print an error on the standard error and
+set the status to `2`: wrong number of arguments, or for `setenv`, a name
+that is empty or contains a `=`:
+
+```
+$ echo "setenv GREETING" | ./hsh
+./hsh: 1: setenv: usage: setenv VARIABLE VALUE
+$ echo "setenv A=B 1" | ./hsh
+./hsh: 1: setenv: cannot set A=B
 ```
 
 ### Errors
