@@ -67,6 +67,28 @@ Prints the current environment, one
 .I NAME=value
 variable per line. Its exit status is
 .BR 0 .
+.TP
+.BI "setenv " "VARIABLE VALUE"
+Creates the environment variable
+.I VARIABLE
+with the value
+.IR VALUE ,
+or changes its value if it already exists. The name must not be empty nor
+contain a
+.BR = .
+.TP
+.BI "unsetenv " VARIABLE
+Removes the environment variable
+.IR VARIABLE .
+Removing a variable that does not exist is not an error.
+.PP
+The changes made by
+.B setenv
+and
+.B unsetenv
+are passed to the commands run afterwards. On failure, both print an error
+message on the standard error and set the exit status to
+.BR 2 .
 .SS Non-interactive mode
 When the standard input is not a terminal (a pipe or a file),
 .B hsh

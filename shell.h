@@ -66,5 +66,14 @@ char *_strtok(char *str, const char *delim);
 int is_delim(char c, const char *delim);
 int _atoi(const char *s);
 void handle_sigint(int sig);
+int find_index(char *name);
+char *build_var(char *name, char *value);
+char **copy_env(void);
+void free_env(char **env);
+int _setenv(char *name, char *value);
+int add_var(char *var);
+int _unsetenv(char *name);
+int setenv_call(context_t *ctx);
+int unsetenv_call(context_t *ctx);
 
 #endif
