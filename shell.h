@@ -75,5 +75,7 @@ int add_var(char *var);
 int _unsetenv(char *name);
 int setenv_call(context_t *ctx);
 int unsetenv_call(context_t *ctx);
+char *cd_target(context_t *ctx);
+int cd_call(context_t *ctx);
 
 #endif
