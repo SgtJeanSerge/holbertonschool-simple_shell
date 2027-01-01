@@ -21,7 +21,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Does not quit on `Ctrl+C`: displays a new prompt instead
 - Exits with the status of the last command run, like `sh`, or with the one
   given to `exit`
-- Built-in commands `exit`, `env`, `setenv` and `unsetenv`
+- Built-in commands `exit`, `env`, `setenv`, `unsetenv` and `cd`
 
 ## Requirements
 
@@ -119,6 +119,7 @@ process and without searching the `PATH`.
 | `env` | Prints the current environment, one `NAME=value` variable per line |
 | `setenv VARIABLE VALUE` | Creates the variable `VARIABLE` with the value `VALUE`, or changes its value if it exists |
 | `unsetenv VARIABLE` | Removes the variable `VARIABLE` (nothing happens if it does not exist) |
+| `cd [DIRECTORY]` | Changes the current directory to `DIRECTORY`, to `$HOME` without an argument, or to the previous directory with `-` |
 
 ```
 $ echo "exit" | ./hsh; echo $?
@@ -170,6 +171,26 @@ $ echo "setenv GREETING" | ./hsh
 ./hsh: 1: setenv: usage: setenv VARIABLE VALUE
 $ echo "setenv A=B 1" | ./hsh
 ./hsh: 1: setenv: cannot set A=B
+```
+
+`cd` must be a built-in: a child process cannot change the directory of
+its parent. After each change, `OLDPWD` holds the previous directory and
+`PWD` the new one, as an absolute path. `cd -` goes back to `OLDPWD` and
+prints the new directory:
+
+```
+$ printf "cd /tmp\ncd /usr\ncd -\npwd\n" | ./hsh
+/tmp
+/tmp
+```
+
+Like `sh`, `cd` stays in the current directory without an error when `HOME`
+(or `OLDPWD` for `cd -`) is not set. If the directory cannot be changed, it
+prints an error and sets the status to `2`:
+
+```
+$ echo "cd /nope" | ./hsh
+./hsh: 1: cd: can't cd to /nope
 ```
 
 ### Errors

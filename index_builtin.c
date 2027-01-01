@@ -14,6 +14,7 @@ int (*find_builtin(char *word))(context_t *ctx)
 		{"env", env_call},
 		{"unsetenv", unsetenv_call},
 		{"setenv", setenv_call},
+		{"cd", cd_call},
 		{NULL, NULL}
 	};
 	int i;
