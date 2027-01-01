@@ -16,6 +16,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Does not create a child process when a command cannot be found
 - Reads its input by blocks with its own `_getline`, for lines of any length
 - Ignores empty lines and lines made only of spaces or tabs
+- Runs several commands on one line, separated by `;`
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
 - Does not quit on `Ctrl+C`: displays a new prompt instead
@@ -108,6 +109,26 @@ $ echo "ls" | env -i ./hsh
 ./hsh: 1: ls: not found
 ```
 
+### Command separator
+
+The commands of a line separated by `;` are run one after the other, from
+left to right, whether the previous one succeeded or not. Spaces around `;`
+are optional. The exit status is the one of the last command run:
+
+```
+$ echo "ls /hbtn ; ls /var" | ./hsh; echo $?
+ls: cannot access '/hbtn': No such file or directory
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+0
+$ echo "ls /var;ls /hbtn" | ./hsh; echo $?
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+ls: cannot access '/hbtn': No such file or directory
+2
+```
+
+The line is cut on each `;` first, then each command is cut into words.
+Empty commands, such as the one after a final `;`, are ignored.
+
 ### Built-in commands
 
 A built-in is a command run by the shell itself, without creating a child
@@ -141,7 +162,13 @@ $ echo "exit abc" | ./hsh; echo $?
 2
 ```
 
-The commands after `exit` are not run.
+The commands after `exit` are not run, on the same line or the next ones:
+
+```
+$ echo "echo one ; exit 3 ; echo two" | ./hsh; echo $?
+one
+3
+```
 
 ```
 $ echo "env" | env -i USER=julien PATH=/bin ./hsh
