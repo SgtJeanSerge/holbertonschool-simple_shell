@@ -33,3 +33,38 @@ char **str_to_array(char *line)
 	}
 	return (word);
 }
+
+/**
+ * split_commands - splits a line into the commands separated by ';'
+ * @line: the line to split (modified by _strtok)
+ *
+ * Description: each ';' is replaced by '\0', so the commands point
+ * inside line: they are not copies, and only the array must be freed.
+ * Return: a NULL-terminated array of commands, or NULL on failure
+ */
+char **split_commands(char *line)
+{
+	char **cmd;
+	int i = 0;
+	int count = 1;
+
+	if (!line)
+		return (NULL);
+	while (line[i] != '\0')
+	{
+		if (line[i] == ';')
+			count++;
+		i++;
+	}
+	i = 0;
+	cmd = malloc(sizeof(char *) * (count + 1));
+	if (!cmd)
+		return (NULL);
+	cmd[i] = _strtok(line, ";");
+	while (cmd[i])
+	{
+		i++;
+		cmd[i] = _strtok(NULL, ";");
+	}
+	return (cmd);
+}

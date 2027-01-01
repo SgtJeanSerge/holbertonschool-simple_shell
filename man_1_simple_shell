@@ -1,4 +1,4 @@
-.TH HSH 1 "December 2026" "1.0" "Simple Shell manual"
+.TH HSH 1 "January 2027" "1.0" "Simple Shell manual"
 .SH NAME
 hsh \- simple UNIX command line interpreter
 .SH SYNOPSIS
@@ -32,6 +32,14 @@ displayed. A command run by the shell is still stopped by
 .PP
 A command is the name or the path of a program, optionally followed by
 arguments separated by spaces or tabs. Empty lines are ignored.
+.SS Command separator
+Several commands can be written on one line, separated by
+.BR ; .
+They are run one after the other, from left to right, whatever the exit
+status of the previous one. Spaces around
+.B ;
+are optional, and empty commands are ignored. The exit status is the one of
+the last command run.
 .SS Command search
 If the command contains a slash
 .RB ( / ),
@@ -58,9 +66,9 @@ must be a positive integer or 0, of which the system keeps only the last 8
 bits. If it is not a valid number, an error message is printed and the exit
 status is
 .BR 2 .
-The lines after
-.B exit
-are not run.
+The commands after
+.BR exit ,
+on the same line or the next ones, are not run.
 .TP
 .B env
 Prints the current environment, one
@@ -133,6 +141,13 @@ Non-interactive mode:
 .nf
 $ echo "ls" | ./hsh
 hsh main.c shell.c
+.fi
+.TP
+Command separator:
+.nf
+$ echo "ls /hbtn ; ls /var" | ./hsh
+ls: cannot access '/hbtn': No such file or directory
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
 .fi
 .SH DIAGNOSTICS
 When a command cannot be found, an error message is printed on the standard
