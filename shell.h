@@ -77,5 +77,8 @@ int setenv_call(context_t *ctx);
 int unsetenv_call(context_t *ctx);
 char *cd_target(context_t *ctx);
 int cd_call(context_t *ctx);
+char **split_commands(char *line);
+int run_command(context_t *ctx, char *command);
+int run_line(context_t *ctx, char *line);
 
 #endif
