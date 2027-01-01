@@ -81,6 +81,24 @@ contain a
 Removes the environment variable
 .IR VARIABLE .
 Removing a variable that does not exist is not an error.
+.TP
+.BR cd " [\fIDIRECTORY\fR]"
+Changes the current directory of the shell to
+.IR DIRECTORY .
+Without an argument, the directory is the value of
+.BR HOME ;
+with
+.BR \- ,
+it is the value of
+.B OLDPWD
+and the new directory is printed. If the variable needed is not set, the
+directory does not change. After a change,
+.B OLDPWD
+is set to the previous directory and
+.B PWD
+to the new one. If the directory cannot be changed, an error message is
+printed on the standard error and the exit status is
+.BR 2 .
 .PP
 The changes made by
 .B setenv
@@ -126,6 +144,15 @@ using the name of the program:
 $ echo "qwerty" | ./hsh
 \&./hsh: 1: qwerty: not found
 .fi
+.PP
+When
+.B cd
+cannot change the directory:
+.PP
+.nf
+$ echo "cd /nope" | ./hsh
+\&./hsh: 1: cd: can't cd to /nope
+.fi
 .SH EXIT STATUS
 .B hsh
 exits with the status given to the
@@ -143,8 +170,25 @@ cannot be executed, the status is
 .B PATH
 Colon-separated list of directories searched for commands that do not
 contain a slash. If it is not set, only commands given by a path can be run.
+.TP
+.B HOME
+Directory used by
+.B cd
+without an argument.
+.TP
+.B PWD
+Current directory, updated by
+.BR cd .
+.TP
+.B OLDPWD
+Previous directory, updated by
+.B cd
+and used by
+.BR "cd \-" .
 .SH SEE ALSO
 .BR sh (1),
+.BR chdir (2),
+.BR getcwd (3),
 .BR execve (2),
 .BR fork (2),
 .BR read (2),
