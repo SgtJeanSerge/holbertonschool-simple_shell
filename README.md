@@ -17,6 +17,7 @@ runs them in a child process and waits for them to finish, like `/bin/sh`.
 - Reads its input by blocks with its own `_getline`, for lines of any length
 - Ignores empty lines and lines made only of spaces or tabs
 - Runs several commands on one line, separated by `;`
+- Handles the logical operators `&&` and `||`
 - Error messages in the same format as `sh`, using the program name (`argv[0]`)
 - Handles end-of-file (`Ctrl+D`)
 - Does not quit on `Ctrl+C`: displays a new prompt instead
@@ -126,8 +127,47 @@ ls: cannot access '/hbtn': No such file or directory
 2
 ```
 
-The line is cut on each `;` first, then each command is cut into words.
 Empty commands, such as the one after a final `;`, are ignored.
+
+### Logical operators
+
+`&&` and `||` run the next command only under a condition on the exit
+status of the last command run:
+
+| Separator | The next command runs... |
+| --- | --- |
+| `;` | always |
+| `&&` | only if the last command run succeeded (status `0`) |
+| `\|\|` | only if the last command run failed (status other than `0`) |
+
+```
+$ echo "ls /var && ls /var" | ./hsh
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+$ echo "ls /hbtn && ls /var" | ./hsh
+ls: cannot access '/hbtn': No such file or directory
+$ echo "ls /var || ls /var" | ./hsh
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+$ echo "ls /hbtn || ls /var" | ./hsh
+ls: cannot access '/hbtn': No such file or directory
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+```
+
+The separators are read from left to right, and each one looks at the
+status of the last command that was actually run: a command that is
+skipped does not change it. So `||` can catch a failure earlier in the
+chain, and `;` runs the next command whatever happened before:
+
+```
+$ echo "ls /hbtn && ls /var || echo caught ; echo end" | ./hsh
+ls: cannot access '/hbtn': No such file or directory
+caught
+end
+```
+
+The line is cut one command at a time, on `;`, `&&` or `||`, with or
+without spaces around them; each command is then cut into words. A single
+`&` or `|` is not a separator.
 
 ### Built-in commands
 
