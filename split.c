@@ -35,36 +35,45 @@ char **str_to_array(char *line)
 }
 
 /**
- * split_commands - splits a line into the commands separated by ';'
- * @line: the line to split (modified by _strtok)
+ * split_commands - cuts the next command of a line, up to its separator
+ * @cursor: address of the position in the line; it is moved past the
+ * separator, so that the next call starts on the next command
  *
- * Description: each ';' is replaced by '\0', so the commands point
- * inside line: they are not copies, and only the array must be freed.
- * Return: a NULL-terminated array of commands, or NULL on failure
+ * Description: the separators are ';', "&&" and "||". The separator found
+ * is replaced by '\0', so the command that started at *cursor is now a
+ * string of its own, inside the line: no copy is made. A single '&' or
+ * '|' is not a separator.
+ * Return: the separator found (';', '&' or '|'), or 0 if the end of the
+ * line is reached: the command at *cursor is then the last one
  */
-char **split_commands(char *line)
+char split_commands(char **cursor)
 {
-	char **cmd;
 	int i = 0;
-	int count = 1;
 
-	if (!line)
-		return (NULL);
-	while (line[i] != '\0')
+	if (!cursor)
+		return (0);
+	while ((*cursor)[i] != '\0')
 	{
-		if (line[i] == ';')
-			count++;
+		if ((*cursor)[i] == ';')
+		{
+			(*cursor)[i] = '\0';
+			*cursor += i + 1; /* skips the command and the ';' */
+			return (';');
+		}
+		if ((*cursor)[i] == '&' && (*cursor)[i + 1] == '&')
+		{
+			/* one '\0' is enough: the 2nd '&' is skipped, never read */
+			(*cursor)[i] = '\0';
+			*cursor += i + 2;
+			return ('&');
+		}
+		if ((*cursor)[i] == '|' && (*cursor)[i + 1] == '|')
+		{
+			(*cursor)[i] = '\0';
+			*cursor += i + 2;
+			return ('|');
+		}
 		i++;
 	}
-	i = 0;
-	cmd = malloc(sizeof(char *) * (count + 1));
-	if (!cmd)
-		return (NULL);
-	cmd[i] = _strtok(line, ";");
-	while (cmd[i])
-	{
-		i++;
-		cmd[i] = _strtok(NULL, ";");
-	}
-	return (cmd);
+	return (0);
 }

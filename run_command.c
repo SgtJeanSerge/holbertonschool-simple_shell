@@ -1,32 +1,46 @@
 #include "shell.h"
 
 /**
- * run_line - runs all the commands of a line, separated by ';'
+ * run_line - runs the commands of a line, separated by ';', && or ||
  * @ctx: state of the shell, passed to each command
  * @line: the line read, cut in place by split_commands
  *
- * Description: the commands are run one after the other, whatever
- * their exit status; the status of the shell is the one of the last
- * command. The array of commands is freed before returning.
+ * Description: the commands are cut one at a time, from left to right.
+ * The first one is always run. Each separator then decides whether the
+ * command after it runs: always after ';', after "&&" only if the
+ * status of the last command run is 0, after "||" only if it is not.
+ * The decision is taken before the next command is cut, because
+ * split_commands replaces the separator with the next one. A command
+ * that is not run does not change the status.
  * Return: 1 if the shell must stop (exit, or malloc failure), 0 otherwise
  */
 int run_line(context_t *ctx, char *line)
 {
-	int i;
-	char **cmd;
+	char *cursor = line; /* moves along the line; line stays for free */
+	char *start = line; /* beginning of the command being cut */
+	char separator;
+	int run;
 
-	cmd = split_commands(line);
-	if (!cmd)
+	separator = split_commands(&cursor);
+	/* the first command has no separator before it: it always runs */
+	if (run_command(ctx, start) == 1)
 		return (1);
-	for (i = 0; cmd[i]; i++)
+	while (separator != 0) /* 0: the last command has already run */
 	{
-		if (run_command(ctx, cmd[i]) == 1)
+		/* decide now: split_commands below overwrites the separator */
+		if (separator == ';' || (separator == '&' && ctx->status == 0) ||
+		(separator == '|' && ctx->status != 0))
+			run = 1;
+		else
+			run = 0;
+		start = cursor;
+		separator = split_commands(&cursor);
+		if (run == 1)
 		{
-			free(cmd);
-			return (1);
+			if (run_command(ctx, start) == 1)
+				return (1);
 		}
 	}
-	free(cmd);
 	return (0);
 }
 
@@ -34,6 +48,7 @@ int run_line(context_t *ctx, char *line)
  * run_command - runs one command: a built-in or an external program
  * @ctx: state of the shell; ctx->word receives the words of the command
  * @command: the command to run, one of the pieces cut by split_commands
+ * (ends at its separator)
  *
  * Description: the command is split into words; a built-in is run by
  * the shell itself, any other command is run by new_process. An empty

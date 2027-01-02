@@ -9,7 +9,7 @@
  * that setenv and unsetenv can change it; the copy is freed at the end.
  * The state of the shell is kept in a context_t, whose address is
  * passed to run_line. Each line read is given to run_line, which runs
- * its commands, separated by ';'; the shell stops at the end of the
+ * its commands, separated by ';', && or ||; the shell stops at the end of the
  * input, or when run_line returns 1 (exit, or malloc failure).
  * Return: the exit status of the last command run, or 0 if no command
  * was run

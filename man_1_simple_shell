@@ -40,6 +40,35 @@ status of the previous one. Spaces around
 .B ;
 are optional, and empty commands are ignored. The exit status is the one of
 the last command run.
+.SS Logical operators
+Commands can also be separated by
+.B &&
+and
+.BR || ,
+with or without spaces around them:
+.TP
+.IB command1 " && " command2
+.I command2
+is run only if the last command run exited with the status
+.BR 0 .
+.TP
+.IB command1 " || " command2
+.I command2
+is run only if the last command run exited with a status other than
+.BR 0 .
+.PP
+The separators
+.BR ; ,
+.B &&
+and
+.B ||
+are read from left to right. A command that is not run does not change the
+exit status, so each separator looks at the status of the last command that
+was actually run. A single
+.B &
+or
+.B |
+is not a separator.
 .SS Command search
 If the command contains a slash
 .RB ( / ),
@@ -148,6 +177,16 @@ Command separator:
 $ echo "ls /hbtn ; ls /var" | ./hsh
 ls: cannot access '/hbtn': No such file or directory
 backups  cache  lib  local  log  mail  opt  run  spool  tmp
+.fi
+.TP
+Logical operators:
+.nf
+$ echo "ls /hbtn || ls /var" | ./hsh
+ls: cannot access '/hbtn': No such file or directory
+backups  cache  lib  local  log  mail  opt  run  spool  tmp
+$ echo "ls /hbtn && ls /var || echo caught" | ./hsh
+ls: cannot access '/hbtn': No such file or directory
+caught
 .fi
 .SH DIAGNOSTICS
 When a command cannot be found, an error message is printed on the standard
